@@ -15,13 +15,31 @@ AI coding tools waste tokens reading whole projects, and strong models are expen
 - **Less context:** a graph map is far smaller than the code it describes.
 - **Cheaper models:** most questions don't need the biggest model; routing sends simple work to cheap/free-tier models and reserves strong models for hard work.
 
+## Three tools in one
+
+TokenGraphRouter combines three jobs that usually need three separate tools:
+
+1. **Codebase graph map** — like a knowledge-graph tool, `scan` + `query`
+   turn your project into a tiny map, so AI understands the code while
+   reading far fewer tokens.
+2. **Many models, one config** — like an LLM gateway, one
+   `tokengraphrouter.json` holds models from many providers (the example
+   catalog ships 16 models from 11 providers, including free tiers and local Ollama). Every
+   entry is an OpenAI-compatible endpoint; adding a provider is adding a row.
+   Run `tokengraphrouter models` to see the catalog and which keys are set.
+3. **Smart routing with automatic fallback** — `route` scores the task,
+   sends simple work to a cheap/free model and hard work to a strong model,
+   and if a model fails (rate limit, quota exhausted, provider down) it
+   automatically tries the next model in the chain, so one provider running
+   out never stops your work.
+
 ## Install
 
 Requires Python 3.10+. No dependencies.
 
 ```bash
 git clone https://github.com/supportinfo-web/TokenGraphRouter.git
-cd tokengraphrouter
+cd TokenGraphRouter
 pip install .
 ```
 
@@ -84,7 +102,7 @@ Why: complexity score -1 -> cheap tier; no key set yet (GROQ_API_KEY missing)
 Prompt size: ~638 tokens
 ```
 
-Drop `--dry-run` and, if the chosen model's key is set, TokenGraphRouter calls its OpenAI-compatible endpoint with the graph slice + your task. Hard tasks (architecture, security, refactoring, production migration…) are routed to the strong tier automatically.
+Drop `--dry-run` and TokenGraphRouter calls the first model in the fallback chain whose key is set, with the graph slice + your task. If that model fails, the next one is tried automatically and the output tells you which model finally answered. Hard tasks (architecture, security, refactoring, production migration…) are routed to the strong tier automatically.
 
 ### Model config
 
@@ -126,6 +144,152 @@ Never put API keys in the config file — only the name of the environment varia
 Skipped automatically: `.git`, `node_modules`, `venv`, `dist`, `build`, `__pycache__`, and TokenGraphRouter's own output.
 
 Token numbers are rough estimates (about 4 characters per token). On very small projects the map can be similar in size to the code; the saving grows with project size.
+
+## All kinds of AI models
+
+The catalog covers the major families through one OpenAI-compatible config:
+**Google Gemini and Vertex AI (Google Cloud)**, OpenAI, Anthropic Claude,
+Groq, Cerebras, Mistral, DeepSeek, Together, OpenRouter, and **local Ollama**
+(zero cost, no key). Models carry a `kinds` list — `chat`, `code`,
+`vision`, `reasoning`, `embedding` — and routing detects the task kind, so
+a screenshot question goes to a vision model and an embedding request to an
+embedding model, always cheapest-capable first with automatic fallback.
+
+For Vertex AI, replace `{project}` and `{location}` in its `base_url` with
+your Google Cloud project and region, and set `VERTEX_AI_API_KEY`. All keys
+stay in environment variables, never in the config file.
+
+Token cost is kept very low four ways: the graph slice instead of whole
+files, context compression (deduplication + `--budget` trimming), an answer
+cache (identical prompts are never paid for twice; `--no-cache` to bypass),
+and free/local models first in the fallback chain.
+
+## Quickstart by provider
+
+Set only the keys you have; routing uses whatever is available, free and
+local models first. Keys live in environment variables, never in config.
+
+```bash
+# Google Gemini (free tier) and/or Vertex AI on Google Cloud
+export GEMINI_API_KEY=...
+export VERTEX_AI_API_KEY=...   # also replace {project}/{location} in config
+
+# Free tiers
+export GROQ_API_KEY=...
+export CEREBRAS_API_KEY=...
+export MISTRAL_API_KEY=...
+
+# Paid / aggregators
+export OPENAI_API_KEY=...
+export ANTHROPIC_API_KEY=...
+export OPENROUTER_API_KEY=...
+export DEEPSEEK_API_KEY=...
+export TOGETHER_API_KEY=...
+
+# Local Ollama needs no key at all (zero token cost)
+tokengraphrouter models        # see catalog + which keys are set
+tokengraphrouter route "explain the checkout flow" --path . --budget 800
+```
+
+## Architecture
+
+```
+scan ──> graph.json + GRAPH_REPORT.md     (tiny codebase map)
+query ─> relevant graph slice only        (few hundred tokens)
+route ─> kind + complexity detection
+         -> cheapest capable model first (free/local first)
+         -> automatic fallback chain across providers
+         -> context compression + answer cache
+daily ─> GitHub Actions refreshes the free-model catalog, runs tests,
+         commits data only
+```
+
+## Testing
+
+```bash
+python -m unittest discover -s tests
+```
+
+The suite includes generated/parameterized cases across routing decisions
+for every provider and model kind, fallback at every failure position,
+compression properties, config parsing, scanning, and graph query —
+**36,000+ executed cases** in a few seconds, also run in CI on every push
+and daily before any catalog commit.
+
+## FAQ
+
+**Does it send my whole code to an AI?** No. `scan`/`query` run locally;
+`route` sends only the relevant graph slice plus your task.
+
+**What if a provider runs out of quota?** The fallback chain automatically
+tries the next model/provider and tells you which one answered.
+
+**Can I add my own provider?** Yes — any OpenAI-compatible endpoint is one
+row in `tokengraphrouter.json` (`tokengraphrouter init-config`).
+
+**Is my API key stored anywhere?** No. Keys are read from environment
+variables at call time and never written to config or printed.
+
+## 100 built-in bots
+
+TokenGraphRouter ships **100 specialist bot profiles** in 10 categories —
+Code Quality, Web, Data, AI and ML, DevOps, Product, Content, Business,
+Learning, and Personal. Each bot has a purpose, a system prompt, a
+preferred model kind/tier, and a token budget, and runs through the same
+graph-slice + cheapest-capable-model + fallback + cache pipeline:
+
+```bash
+tokengraphrouter bots                      # list all 100
+tokengraphrouter bots --category Web       # one category
+tokengraphrouter bot code-reviewer "review the login flow" --path .
+tokengraphrouter bot security-auditor "audit auth" --path .
+tokengraphrouter bot youtube-script "Sajek travel video" --dry-run
+tokengraphrouter bot token-optimizer "cut our AI bill" --budget 500
+```
+
+Examples: `bug-hunter`, `test-generator`, `landing-page-builder`,
+`seo-helper`, `sql-helper`, `prompt-engineer`, `rag-builder`,
+`deploy-guide`, `cloud-cost-cutter`, `title-maker`, `fact-checker`,
+`pitch-coach`, `tutor`, `interview-prep`, `day-planner`, `goal-coach`.
+
+## Bot evolution (daily natural selection)
+
+The 100 bots are not static. Every day the workflow benchmarks each bot
+against the repo itself — routing tasks for its kind, prompt quality,
+budget efficiency — and then:
+
+- **Failing bots delete themselves**: score below 50 and the bot is removed
+  from the active catalog (archived in `evolution.json` history).
+- **Successful bots clone into two**: the top scorers each produce two
+  mutated variants (a leaner *focus* variant and a *deep* variant).
+- **Safety rails**: population is capped at 150 and floored at 50, at most
+  10 parents clone per generation, weakest bots are culled when the cap is
+  hit, and every generation's leaderboard is recorded. One bad day cannot
+  explode or wipe out the catalog.
+- Only catalog **data** auto-commits, after tests pass. Code changes always
+  go through a human-reviewed pull request.
+
+Try it locally:
+
+```bash
+tokengraphrouter evolve          # dry run: scores + leaderboard
+tokengraphrouter evolve --apply  # write new catalog + history
+```
+
+## Daily self-update
+
+TokenGraphRouter keeps its own model catalog fresh. A scheduled GitHub
+Actions workflow (`.github/workflows/daily-update.yml`) runs every day at
+03:17 UTC — and any time manually from the Actions tab — and:
+
+1. refreshes the free-model catalog (`tokengraphrouter/models.json`) from
+   OpenRouter's public model list via `scripts/update_catalog.py`;
+2. runs the full test suite;
+3. commits **only the catalog data file**, and only if the tests pass.
+
+Code is never changed automatically. Code improvements go through a normal
+pull request reviewed by a human, so the daily job can keep data current
+without ever breaking the tool unsupervised.
 
 ## Roadmap
 

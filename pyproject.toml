@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tokengraphrouter"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn a codebase into a tiny map, then send only the relevant slice to the cheapest capable model."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,3 +24,6 @@ Homepage = "https://github.com/supportinfo-web/tokengraphrouter"
 
 [tool.setuptools]
 packages = ["tokengraphrouter"]
+
+[tool.setuptools.package-data]
+tokengraphrouter = ["models.json", "bots.json", "evolution.json"]
