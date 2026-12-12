@@ -11,6 +11,7 @@ from pathlib import Path
 from . import __version__
 from .bots import get_bot, load_bots
 from .evolve import run_evolution
+from .video import SECTIONS, all_video_bots, load_section_bots, plan_video
 from .compress import compress_context
 from .graph import estimate_tokens
 from .query import load_or_build_graph, query_graph
@@ -144,6 +145,44 @@ def cmd_evolve(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_video(args: argparse.Namespace) -> int:
+    try:
+        plan = plan_video(args.topic, args.format, args.category)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    print(f"Video plan: {plan['topic']} ({plan['format']}, "
+          f"~{plan['minutes']} min, {plan['script_chunks']} script chunks, "
+          f"{plan['shorts']} Shorts)")
+    print(f"Category: {plan['category']} -- {plan['continuity']}")
+    print(f"Research cache key: {plan['research_cache_key']} "
+          "(research once, reuse everywhere)")
+    for stage in plan["stages"]:
+        print(f"- {stage['stage']}: bot {stage['bot']}, {stage['tier']} tier, "
+              f"budget {stage['budget_tokens']} tokens -- {stage['purpose']}")
+    print(f"Planned budget: ~{plan['planned_budget_tokens']:,} tokens vs "
+          f"naive ~{plan['naive_estimate_tokens']:,} "
+          f"({plan['estimated_saving_percent']}% less)")
+    return 0
+
+
+def cmd_video_bots(args: argparse.Namespace) -> int:
+    if args.section:
+        bots = load_section_bots(args.section)
+        print(f"{len(bots)} bots in section {args.section} "
+              f"(cap 60, floor 25 per section)")
+        for bot in bots:
+            print(f"- {bot.name}: {bot.purpose}")
+    else:
+        total = 0
+        for section in SECTIONS:
+            count = len(load_section_bots(section))
+            total += count
+            print(f"{section}: {count} bots")
+        print(f"Total video bots: {total}")
+    return 0
+
+
 def cmd_models(args: argparse.Namespace) -> int:
     models = load_models(args.config)
     providers = sorted({m.provider for m in models})
@@ -219,6 +258,22 @@ def build_parser() -> argparse.ArgumentParser:
     evolve_cmd.add_argument("--apply", action="store_true",
                             help="write the new catalog and history")
     evolve_cmd.set_defaults(func=cmd_evolve)
+
+    video_cmd = sub.add_parser(
+        "video", help="plan a documentary/long/short video with low tokens")
+    video_cmd.add_argument("topic")
+    video_cmd.add_argument("--format", default="documentary",
+                           choices=["documentary", "long", "short"])
+    video_cmd.add_argument("--category", default="general",
+                           choices=["general", "documentary", "cartoon",
+                                    "3d-animation", "web-series",
+                                    "biography", "military"])
+    video_cmd.set_defaults(func=cmd_video)
+
+    vb_cmd = sub.add_parser("video-bots",
+                            help="list per-section video bots (50 each)")
+    vb_cmd.add_argument("--section", choices=SECTIONS)
+    vb_cmd.set_defaults(func=cmd_video_bots)
 
     models_cmd = sub.add_parser(
         "models", help="list the model/provider catalog and key status")
