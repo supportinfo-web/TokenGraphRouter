@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head><title>Demo Shop</title></head>
+  <body>
+    <nav><a href="/products">Products</a> <a href="/about">About</a></nav>
+    <h1>Demo Shop</h1>
+    <form id="checkout-form" method="post" action="/api/checkout">
+      <input name="card" placeholder="Card number">
+      <button id="pay-button" onclick="submitCheckout(event)">Pay now</button>
+    </form>
+    <script src="web/checkout.js"></script>
+  </body>
+</html>
