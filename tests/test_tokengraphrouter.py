@@ -3,13 +3,17 @@ import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tokengraphrouter.cli import main
 from tokengraphrouter.query import query_graph
-from tokengraphrouter.router import choose_model, load_models
+from tokengraphrouter.compress import compress_context
+from tokengraphrouter.router import (Model, call_with_fallback, choose_model,
+                                    detect_kind,
+                                    load_models, route_chain)
 from tokengraphrouter.scanner import scan_project
 
 FIXTURE = Path(__file__).parent / "fixtures" / "tiny_project"
@@ -123,3 +127,155 @@ class CliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FallbackTests(unittest.TestCase):
+    def make_models(self):
+        return [
+            Model("paid-cheap", "p1", "https://example.invalid/v1",
+                  "TGR_TEST_KEY", tier="cheap", free=False),
+            Model("free-cheap", "p2", "https://example.invalid/v1",
+                  "TGR_TEST_KEY", tier="cheap", free=True),
+            Model("big", "p3", "https://example.invalid/v1",
+                  "TGR_TEST_KEY", tier="strong", free=False),
+        ]
+
+    def test_chain_puts_free_cheap_first_then_strong_safety_net(self):
+        with unittest.mock.patch.dict(os.environ, {"TGR_TEST_KEY": "x"}):
+            chain = route_chain("summarize what login does", self.make_models())
+        self.assertEqual([m.name for m in chain],
+                         ["free-cheap", "paid-cheap", "big"])
+
+    def test_fallback_moves_to_next_model_on_failure(self):
+        def flaky(model, prompt):
+            if model.name == "free-cheap":
+                raise RuntimeError("429 rate limited")
+            return f"answered by {model.name}"
+
+        with unittest.mock.patch.dict(os.environ, {"TGR_TEST_KEY": "x"}):
+            chain = route_chain("summarize what login does", self.make_models())
+            model, reply, failures = call_with_fallback("hi", chain, caller=flaky)
+        self.assertEqual(model.name, "paid-cheap")
+        self.assertEqual(reply, "answered by paid-cheap")
+        self.assertEqual(len(failures), 1)
+        self.assertIn("429", failures[0])
+
+    def test_default_catalog_has_many_providers(self):
+        models = load_models()
+        self.assertGreaterEqual(len({m.provider for m in models}), 6)
+        self.assertTrue(any(m.free for m in models))
+        self.assertTrue(any(m.tier == "strong" for m in models))
+
+
+class UpdaterTests(unittest.TestCase):
+    def test_merge_refreshes_openrouter_free_models_keeps_curated(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        from update_catalog import merge_catalog
+
+        existing = [
+            {"name": "llama-3.3-70b-versatile", "provider": "groq",
+             "base_url": "https://api.groq.com/openai/v1",
+             "api_key_env": "GROQ_API_KEY", "tier": "cheap", "free": True},
+            {"name": "old/free-model", "provider": "openrouter",
+             "base_url": "https://openrouter.ai/api/v1",
+             "api_key_env": "OPENROUTER_API_KEY", "tier": "cheap", "free": True},
+            {"name": "anthropic/claude-sonnet-4", "provider": "openrouter",
+             "base_url": "https://openrouter.ai/api/v1",
+             "api_key_env": "OPENROUTER_API_KEY", "tier": "strong", "free": False},
+        ]
+        fetched = [
+            {"id": "new/free-model:free", "context_length": 128000,
+             "pricing": {"prompt": "0", "completion": "0"}},
+            {"id": "paid/model", "context_length": 128000,
+             "pricing": {"prompt": "0.001", "completion": "0.002"}},
+        ]
+        merged = merge_catalog(existing, fetched)
+        names = [m["name"] for m in merged]
+        self.assertIn("llama-3.3-70b-versatile", names)      # curated kept
+        self.assertIn("new/free-model:free", names)          # fresh free added
+        self.assertIn("anthropic/claude-sonnet-4", names)    # strong kept
+        self.assertNotIn("old/free-model", names)            # stale removed
+        self.assertNotIn("paid/model", names)                # paid not added
+
+    def test_packaged_catalog_loads(self):
+        models = load_models()
+        self.assertGreaterEqual(len(models), 11)
+
+
+class AllModelsTests(unittest.TestCase):
+    def test_catalog_covers_major_families(self):
+        providers = {m.provider for m in load_models()}
+        for expected in ("vertex-ai", "google", "openai", "anthropic",
+                         "groq", "openrouter", "ollama"):
+            self.assertIn(expected, providers)
+
+    def test_local_ollama_needs_no_key(self):
+        ollama = [m for m in load_models() if m.provider == "ollama"][0]
+        self.assertTrue(ollama.has_key)
+
+    def test_kind_detection_and_chain(self):
+        self.assertEqual(detect_kind("describe this screenshot image"), "vision")
+        self.assertEqual(detect_kind("make embeddings for semantic-search"), "embedding")
+        chain = route_chain("describe this screenshot image", load_models())
+        self.assertTrue(chain[0].supports("vision"))
+        emb = route_chain("make embeddings for semantic-search", load_models())
+        self.assertTrue(all(m.supports("embedding") for m in emb))
+
+    def test_compress_dedupes_and_respects_budget(self):
+        text = "a -> b\na -> b\n\n\n" + ("word " * 500)
+        out = compress_context(text, budget_tokens=50)
+        self.assertEqual(out.count("a -> b"), 1)
+        self.assertLess(len(out), len(text))
+
+
+class BotTests(unittest.TestCase):
+    def test_exactly_100_unique_valid_bots(self):
+        from tokengraphrouter.bots import get_bot, load_bots
+        bots = load_bots()
+        self.assertEqual(len(bots), 100)
+        self.assertEqual(len({b.name for b in bots}), 100)
+        self.assertEqual(len({b.category for b in bots}), 10)
+        for bot in bots:
+            self.assertTrue(bot.purpose and bot.system_prompt)
+            self.assertIn(bot.kind, {"chat", "code", "vision", "reasoning", "embedding"})
+            self.assertIn(bot.tier, {"cheap", "strong"})
+            self.assertGreater(bot.budget_tokens, 0)
+        self.assertEqual(get_bot("security-auditor").tier, "strong")
+        with self.assertRaises(ValueError):
+            get_bot("no-such-bot")
+
+    def test_bot_cli_dry_run(self):
+        code = main(["bot", "code-reviewer", "review the login flow",
+                     "--path", str(FIXTURE), "--dry-run"])
+        self.assertEqual(code, 0)
+
+
+class EvolutionTests(unittest.TestCase):
+    def test_failing_bot_removed_winner_cloned_twice(self):
+        from tokengraphrouter.bots import Bot
+        from tokengraphrouter.evolve import evolve, score_bot
+        good = Bot("good-bot", "Good", "Code Quality",
+                   "Helps with reviewing code carefully.",
+                   "You are Good. Be step-by-step, honest, smallest useful "
+                   "answer first, never invent facts. " * 2,
+                   kind="code", tier="cheap", budget_tokens=500)
+        bad = Bot("bad-bot", "Bad", "Code Quality", "x", "do stuff",
+                  kind="code", tier="strong", budget_tokens=5000)
+        self.assertGreaterEqual(score_bot(good), 80)
+        self.assertLess(score_bot(bad), 50)
+        from tokengraphrouter.bots import load_bots
+        population, report = evolve(load_bots() + [bad])
+        names = [b.name for b in population]
+        self.assertNotIn("bad-bot", names)
+        self.assertTrue(report["cloned"])
+        self.assertLessEqual(len(population), 150)
+
+    def test_population_floor_and_cap_over_generations(self):
+        from tokengraphrouter.bots import load_bots
+        from tokengraphrouter.evolve import evolve
+        population = load_bots()
+        for _ in range(5):
+            population, report = evolve(population)
+            self.assertGreaterEqual(len(population), 50)
+            self.assertLessEqual(len(population), 150)
+            self.assertEqual(len({b.name for b in population}), len(population))
