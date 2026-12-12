@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "name": "llama-3.3-70b-versatile",
+      "provider": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "tier": "cheap"
+    },
+    {
+      "name": "deepseek-chat",
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "tier": "cheap"
+    },
+    {
+      "name": "gpt-4o-mini",
+      "provider": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "tier": "cheap"
+    },
+    {
+      "name": "gpt-4o",
+      "provider": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "tier": "strong"
+    }
+  ]
+}
