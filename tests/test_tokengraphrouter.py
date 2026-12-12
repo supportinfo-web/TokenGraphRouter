@@ -229,12 +229,13 @@ class AllModelsTests(unittest.TestCase):
 
 
 class BotTests(unittest.TestCase):
-    def test_exactly_100_unique_valid_bots(self):
+    def test_bot_population_unique_valid(self):
         from tokengraphrouter.bots import get_bot, load_bots
         bots = load_bots()
-        self.assertEqual(len(bots), 100)
-        self.assertEqual(len({b.name for b in bots}), 100)
-        self.assertEqual(len({b.category for b in bots}), 10)
+        self.assertGreaterEqual(len(bots), 50)  # evolution floor
+        self.assertLessEqual(len(bots), 150)  # evolution cap
+        self.assertEqual(len({b.name for b in bots}), len(bots))
+        self.assertGreaterEqual(len({b.category for b in bots}), 10)
         for bot in bots:
             self.assertTrue(bot.purpose and bot.system_prompt)
             self.assertIn(bot.kind, {"chat", "code", "vision", "reasoning", "embedding"})
@@ -279,3 +280,78 @@ class EvolutionTests(unittest.TestCase):
             self.assertGreaterEqual(len(population), 50)
             self.assertLessEqual(len(population), 150)
             self.assertEqual(len({b.name for b in population}), len(population))
+
+
+class ResearchTests(unittest.TestCase):
+    def test_daily_report_and_bonus(self):
+        from tokengraphrouter.bots import load_bots
+        from tokengraphrouter.research import (generate_report,
+                                              research_assignments,
+                                              research_bonus, score_report)
+        from tokengraphrouter.router import load_models
+        bots = load_bots()
+        report = generate_report(load_models(), bots)
+        self.assertGreaterEqual(score_report(report), 80)
+        self.assertTrue(research_assignments(bots))
+        researcher = next(b for b in bots if b.name.startswith("researcher"))
+        self.assertEqual(research_bonus(researcher, 90), 5)
+        self.assertEqual(research_bonus(researcher, 50), 0)
+
+
+class ClaudeIntegrationTests(unittest.TestCase):
+    def test_claude_anthropic_routing(self):
+        import os
+        import unittest.mock
+        from tokengraphrouter.router import load_models, route_chain
+        models = load_models()
+        claude = [m for m in models if m.provider == "anthropic"]
+        self.assertTrue(claude)
+        self.assertTrue(claude[0].supports("code"))
+        with unittest.mock.patch.dict(os.environ,
+                                      {"ANTHROPIC_API_KEY": "test"}):
+            chain = route_chain("audit security architecture", models)
+            self.assertIn(claude[0], chain)
+
+
+class VideoPackTests(unittest.TestCase):
+    def test_documentary_plan_reuses_research(self):
+        from tokengraphrouter.video import cache_key, plan_video
+        plan = plan_video("Sajek documentary", "documentary")
+        stages = [s["stage"] for s in plan["stages"]]
+        for expected in ("research", "fact-check", "script", "storyboard",
+                         "voiceover", "captions", "packaging", "chapters",
+                         "shorts", "polish"):
+            self.assertIn(expected, stages)
+        self.assertEqual(plan["research_cache_key"],
+                         cache_key("Sajek documentary"))
+        self.assertGreater(plan["estimated_saving_percent"], 50)
+        strong = [s for s in plan["stages"] if s["tier"] == "strong"]
+        self.assertEqual({s["stage"] for s in strong},
+                         {"fact-check", "polish"})
+        short = plan_video("Sajek", "short")
+        self.assertNotIn("shorts", [s["stage"] for s in short["stages"]])
+
+
+    def test_video_categories(self):
+        from tokengraphrouter.video import CATEGORIES, plan_video
+        for category in CATEGORIES:
+            plan = plan_video("Test topic", "long", category)
+            self.assertEqual(plan["category"], category)
+            self.assertTrue(plan["continuity"])
+        cartoon = plan_video("Cat cartoon", "short", "cartoon")
+        self.assertIn("characters", [s["stage"] for s in cartoon["stages"]])
+        military = plan_video("Army ranks", "long", "military")
+        self.assertIn("accuracy", [s["stage"] for s in military["stages"]])
+        with self.assertRaises(ValueError):
+            plan_video("x", "long", "no-such-category")
+
+
+    def test_section_bot_packs(self):
+        from tokengraphrouter.video import (SECTIONS, all_video_bots,
+                                            load_section_bots)
+        self.assertEqual(len(SECTIONS), 8)
+        for section in SECTIONS:
+            bots = load_section_bots(section)
+            self.assertEqual(len(bots), 50, section)
+            self.assertEqual(len({b.name for b in bots}), 50)
+        self.assertEqual(len(all_video_bots()), 400)
