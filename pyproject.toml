@@ -26,4 +26,4 @@ Homepage = "https://github.com/supportinfo-web/tokengraphrouter"
 packages = ["tokengraphrouter"]
 
 [tool.setuptools.package-data]
-tokengraphrouter = ["models.json", "bots.json", "evolution.json"]
+tokengraphrouter = ["models.json", "bots.json", "evolution.json", "video_bots/*.json"]

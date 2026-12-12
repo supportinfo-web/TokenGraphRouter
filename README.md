@@ -276,6 +276,75 @@ tokengraphrouter evolve          # dry run: scores + leaderboard
 tokengraphrouter evolve --apply  # write new catalog + history
 ```
 
+## Continuous growth cycle
+
+Every day, automatically:
+
+1. **New models are discovered** — the catalog updater checks public model
+   lists and adds newly found free/cheap models after validation.
+2. **Research bots get assignments** — new models, provider changes,
+   token-saving techniques — and a dated, scored report is written to
+   `reports/YYYY-MM-DD.md`.
+3. **Good reporters grow** — research bots behind a good report earn an
+   evolution bonus and clone into two; poor performers are archived under
+   the population cap/floor rules.
+
+Only data and report files auto-commit, after tests pass. Code changes
+always go through a human-reviewed pull request.
+
+## Use with Muse and other AI agents
+
+Yes — TokenGraphRouter works with **Muse** (and Claude Code, Cursor, and
+similar agents). The repo ships a ready-made [`SKILL.md`](SKILL.md) and
+[`AGENTS.md`](AGENTS.md):
+
+1. Agent scans first: `tokengraphrouter scan --path .` (local, zero tokens).
+2. Agent queries the graph slice instead of reading whole files:
+   `tokengraphrouter query "where is checkout handled" --path .`
+3. Agent runs a specialist bot or routes the task:
+   `tokengraphrouter bot security-auditor "audit auth" --path .`
+   `tokengraphrouter route "explain checkout" --path . --budget 800`
+4. Routine work goes to free/cheap models; hard work to strong models
+   like Claude Sonnet via the Anthropic entry (`ANTHROPIC_API_KEY`),
+   with automatic fallback if a provider fails.
+
+It does not change Muse's own billing — it reduces what gets sent and
+lets routine work run on cheaper models.
+
+## Video Production pack (documentary, long, Shorts)
+
+Documentary and video work is where AI agents burn millions of tokens —
+researching the same topic again for the script, again for Shorts, again
+for titles. The built-in pipeline fixes that:
+
+```bash
+tokengraphrouter video "Sajek documentary" --format documentary
+tokengraphrouter video "Army ranks explained" --format long
+tokengraphrouter video "One surprising fact" --format short
+```
+
+Stages: research once (cached fact core) -> fact-check -> chunked script
+with a 20-second hook -> storyboard/scene list -> voiceover script ->
+captions/subtitles -> title/thumbnail/description/tags/SEO -> chapter
+timestamps -> Shorts cut-downs from the same fact core -> strong-model
+final polish only. Cheap/free models do the drafts; the strong model
+touches only fact-check and polish. The plan prints a token budget and
+the estimated saving versus a naive re-research-everything flow.
+
+### 400 video bots (50 per section)
+
+Each video section has its own file with **50 specialist bots** —
+`tokengraphrouter/video_bots/<section>.json` for documentary, long-video,
+short-video, cartoon, 3d-animation, web-series, biography, and military
+(**400 video bots** total, plus the main evolving population). Evolution
+caps apply **per section** (cap 60, floor 25), so bot growth can never
+crash the system.
+
+```bash
+tokengraphrouter video-bots                    # counts per section
+tokengraphrouter video-bots --section military # list military bots
+```
+
 ## Daily self-update
 
 TokenGraphRouter keeps its own model catalog fresh. A scheduled GitHub
