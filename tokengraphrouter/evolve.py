@@ -23,6 +23,7 @@ import json
 from pathlib import Path
 
 from .bots import Bot, load_bots
+from .research import generate_report, research_bonus, score_report
 from .router import detect_kind, load_models, route_chain
 
 FAIL_THRESHOLD = 50
@@ -99,7 +100,11 @@ def clone_bot(bot: Bot, existing_names: set[str]) -> list[Bot]:
 
 def evolve(bots: list[Bot], models=None) -> tuple[list[Bot], dict]:
     """One generation of selection. Returns (new population, report)."""
-    scored = sorted(((score_bot(b, models), b) for b in bots),
+    models = models if models is not None else load_models()
+    report_score = score_report(generate_report(models, bots))
+    scored = sorted(((min(100, score_bot(b, models)
+                           + research_bonus(b, report_score)), b)
+                     for b in bots),
                     key=lambda pair: -pair[0])
     survivors: list[Bot] = []
     removed: list[dict] = []
