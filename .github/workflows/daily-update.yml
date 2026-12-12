@@ -31,17 +31,20 @@ jobs:
       - name: Evolve bots (benchmark, remove failures, clone winners)
         run: python scripts/evolve_bots.py --apply
 
+      - name: Daily research report (new models, assignments, findings)
+        run: python scripts/research_report.py
+
       - name: Run tests (catalog is only committed if these pass)
         run: python -m unittest discover -s tests -v
 
       - name: Commit catalog changes only
         run: |
-          if git diff --quiet -- tokengraphrouter/models.json tokengraphrouter/bots.json tokengraphrouter/evolution.json; then
+          if git diff --quiet -- tokengraphrouter/models.json tokengraphrouter/bots.json tokengraphrouter/evolution.json reports; then
             echo "Catalog unchanged; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tokengraphrouter/models.json tokengraphrouter/bots.json tokengraphrouter/evolution.json
+          git add tokengraphrouter/models.json tokengraphrouter/bots.json tokengraphrouter/evolution.json reports
           git commit -m "Daily update: refresh models, evolve bots"
           git push
