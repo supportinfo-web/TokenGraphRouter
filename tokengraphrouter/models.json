@@ -1,0 +1,157 @@
+{
+  "models": [
+    {
+      "name": "llama-3.3-70b-versatile",
+      "provider": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "tier": "cheap",
+      "free": true
+    },
+    {
+      "name": "llama-3.3-70b",
+      "provider": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "api_key_env": "CEREBRAS_API_KEY",
+      "tier": "cheap",
+      "free": true
+    },
+    {
+      "name": "gemini-2.0-flash",
+      "provider": "google",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "api_key_env": "GEMINI_API_KEY",
+      "tier": "cheap",
+      "free": true
+    },
+    {
+      "name": "mistral-small-latest",
+      "provider": "mistral",
+      "base_url": "https://api.mistral.ai/v1",
+      "api_key_env": "MISTRAL_API_KEY",
+      "tier": "cheap",
+      "free": true
+    },
+    {
+      "name": "deepseek-chat",
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "tier": "cheap",
+      "free": false
+    },
+    {
+      "name": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "provider": "together",
+      "base_url": "https://api.together.xyz/v1",
+      "api_key_env": "TOGETHER_API_KEY",
+      "tier": "cheap",
+      "free": false
+    },
+    {
+      "name": "openai/gpt-4o-mini",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": false
+    },
+    {
+      "name": "gpt-4o-mini",
+      "provider": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "tier": "cheap",
+      "free": false
+    },
+    {
+      "name": "deepseek-reasoner",
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "tier": "strong",
+      "free": false
+    },
+    {
+      "name": "gpt-4o",
+      "provider": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "tier": "strong",
+      "free": false
+    },
+    {
+      "name": "gemini-2.0-flash",
+      "provider": "vertex-ai",
+      "base_url": "https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/endpoints/openapi",
+      "api_key_env": "VERTEX_AI_API_KEY",
+      "tier": "cheap",
+      "free": false,
+      "kinds": [
+        "chat",
+        "code",
+        "vision"
+      ]
+    },
+    {
+      "name": "gemini-2.5-pro",
+      "provider": "vertex-ai",
+      "base_url": "https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/endpoints/openapi",
+      "api_key_env": "VERTEX_AI_API_KEY",
+      "tier": "strong",
+      "free": false,
+      "kinds": [
+        "chat",
+        "code",
+        "vision",
+        "reasoning"
+      ]
+    },
+    {
+      "name": "claude-sonnet-4-5",
+      "provider": "anthropic",
+      "base_url": "https://api.anthropic.com/v1",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "tier": "strong",
+      "free": false,
+      "kinds": [
+        "chat",
+        "code",
+        "vision",
+        "reasoning"
+      ]
+    },
+    {
+      "name": "llama3.1",
+      "provider": "ollama",
+      "base_url": "http://localhost:11434/v1",
+      "api_key_env": "OLLAMA_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "local": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "text-embedding-3-small",
+      "provider": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "tier": "cheap",
+      "free": false,
+      "kinds": [
+        "embedding"
+      ]
+    },
+    {
+      "name": "anthropic/claude-sonnet-4",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "strong",
+      "free": false
+    }
+  ]
+}
