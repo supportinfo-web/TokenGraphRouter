@@ -1,1 +1,155 @@
-{"generation": 0, "generations": []}
+{
+  "generation": 1,
+  "generations": [
+    {
+      "generation": 1,
+      "population_before": 100,
+      "population_after": 120,
+      "removed": [],
+      "cloned": [
+        {
+          "from": "code-reviewer",
+          "new": "code-reviewer-focus",
+          "score": 97
+        },
+        {
+          "from": "code-reviewer",
+          "new": "code-reviewer-deep",
+          "score": 97
+        },
+        {
+          "from": "bug-hunter",
+          "new": "bug-hunter-focus",
+          "score": 97
+        },
+        {
+          "from": "bug-hunter",
+          "new": "bug-hunter-deep",
+          "score": 97
+        },
+        {
+          "from": "refactor-guide",
+          "new": "refactor-guide-focus",
+          "score": 97
+        },
+        {
+          "from": "refactor-guide",
+          "new": "refactor-guide-deep",
+          "score": 97
+        },
+        {
+          "from": "performance-tuner",
+          "new": "performance-tuner-focus",
+          "score": 97
+        },
+        {
+          "from": "performance-tuner",
+          "new": "performance-tuner-deep",
+          "score": 97
+        },
+        {
+          "from": "test-generator",
+          "new": "test-generator-focus",
+          "score": 97
+        },
+        {
+          "from": "test-generator",
+          "new": "test-generator-deep",
+          "score": 97
+        },
+        {
+          "from": "docs-writer",
+          "new": "docs-writer-focus",
+          "score": 97
+        },
+        {
+          "from": "docs-writer",
+          "new": "docs-writer-deep",
+          "score": 97
+        },
+        {
+          "from": "api-designer",
+          "new": "api-designer-focus",
+          "score": 97
+        },
+        {
+          "from": "api-designer",
+          "new": "api-designer-deep",
+          "score": 97
+        },
+        {
+          "from": "dependency-checker",
+          "new": "dependency-checker-focus",
+          "score": 97
+        },
+        {
+          "from": "dependency-checker",
+          "new": "dependency-checker-deep",
+          "score": 97
+        },
+        {
+          "from": "dead-code-finder",
+          "new": "dead-code-finder-focus",
+          "score": 97
+        },
+        {
+          "from": "dead-code-finder",
+          "new": "dead-code-finder-deep",
+          "score": 97
+        },
+        {
+          "from": "landing-page-builder",
+          "new": "landing-page-builder-focus",
+          "score": 97
+        },
+        {
+          "from": "landing-page-builder",
+          "new": "landing-page-builder-deep",
+          "score": 97
+        }
+      ],
+      "leaderboard": [
+        {
+          "name": "code-reviewer",
+          "score": 97
+        },
+        {
+          "name": "bug-hunter",
+          "score": 97
+        },
+        {
+          "name": "refactor-guide",
+          "score": 97
+        },
+        {
+          "name": "performance-tuner",
+          "score": 97
+        },
+        {
+          "name": "test-generator",
+          "score": 97
+        },
+        {
+          "name": "docs-writer",
+          "score": 97
+        },
+        {
+          "name": "api-designer",
+          "score": 97
+        },
+        {
+          "name": "dependency-checker",
+          "score": 97
+        },
+        {
+          "name": "dead-code-finder",
+          "score": 97
+        },
+        {
+          "name": "landing-page-builder",
+          "score": 97
+        }
+      ]
+    }
+  ]
+}
