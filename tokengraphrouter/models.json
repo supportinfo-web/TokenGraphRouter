@@ -49,14 +49,6 @@
       "free": false
     },
     {
-      "name": "openai/gpt-4o-mini",
-      "provider": "openrouter",
-      "base_url": "https://openrouter.ai/api/v1",
-      "api_key_env": "OPENROUTER_API_KEY",
-      "tier": "cheap",
-      "free": false
-    },
-    {
       "name": "gpt-4o-mini",
       "provider": "openai",
       "base_url": "https://api.openai.com/v1",
@@ -143,6 +135,174 @@
       "free": false,
       "kinds": [
         "embedding"
+      ]
+    },
+    {
+      "name": "google/lyria-3-clip-preview",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "google/lyria-3-pro-preview",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "meta/muse-ember-1.1:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "nvidia/nemotron-3.5-lightning:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "scaledown/toolcall:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "google/gemma-4-26b-a4b-it:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "google/gemma-4-31b-it:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "liquid/lfm-3-1.7b:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "recursive/flint-v1.1:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "~recursive/flint-latest:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
+      ]
+    },
+    {
+      "name": "openrouter/free",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "tier": "cheap",
+      "free": true,
+      "kinds": [
+        "chat",
+        "code"
       ]
     },
     {

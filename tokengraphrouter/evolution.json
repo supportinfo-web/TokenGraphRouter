@@ -1,5 +1,5 @@
 {
-  "generation": 1,
+  "generation": 2,
   "generations": [
     {
       "generation": 1,
@@ -148,6 +148,156 @@
         {
           "name": "landing-page-builder",
           "score": 97
+        }
+      ]
+    },
+    {
+      "generation": 2,
+      "population_before": 120,
+      "population_after": 140,
+      "removed": [],
+      "cloned": [
+        {
+          "from": "analytics-reader",
+          "new": "analytics-reader-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader",
+          "new": "analytics-reader-deep",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer",
+          "new": "token-optimizer-focus",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer",
+          "new": "token-optimizer-deep",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst",
+          "new": "feedback-analyst-focus",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst",
+          "new": "feedback-analyst-deep",
+          "score": 100
+        },
+        {
+          "from": "competitor-watcher",
+          "new": "competitor-watcher-focus",
+          "score": 100
+        },
+        {
+          "from": "competitor-watcher",
+          "new": "competitor-watcher-deep",
+          "score": 100
+        },
+        {
+          "from": "researcher",
+          "new": "researcher-focus",
+          "score": 100
+        },
+        {
+          "from": "researcher",
+          "new": "researcher-deep",
+          "score": 100
+        },
+        {
+          "from": "fact-checker",
+          "new": "fact-checker-focus",
+          "score": 100
+        },
+        {
+          "from": "fact-checker",
+          "new": "fact-checker-deep",
+          "score": 100
+        },
+        {
+          "from": "market-researcher",
+          "new": "market-researcher-focus",
+          "score": 100
+        },
+        {
+          "from": "market-researcher",
+          "new": "market-researcher-deep",
+          "score": 100
+        },
+        {
+          "from": "code-reviewer-focus",
+          "new": "code-reviewer-focus-focus",
+          "score": 99
+        },
+        {
+          "from": "code-reviewer-focus",
+          "new": "code-reviewer-focus-deep",
+          "score": 99
+        },
+        {
+          "from": "bug-hunter-focus",
+          "new": "bug-hunter-focus-focus",
+          "score": 99
+        },
+        {
+          "from": "bug-hunter-focus",
+          "new": "bug-hunter-focus-deep",
+          "score": 99
+        },
+        {
+          "from": "refactor-guide-focus",
+          "new": "refactor-guide-focus-focus",
+          "score": 99
+        },
+        {
+          "from": "refactor-guide-focus",
+          "new": "refactor-guide-focus-deep",
+          "score": 99
+        }
+      ],
+      "leaderboard": [
+        {
+          "name": "analytics-reader",
+          "score": 100
+        },
+        {
+          "name": "token-optimizer",
+          "score": 100
+        },
+        {
+          "name": "feedback-analyst",
+          "score": 100
+        },
+        {
+          "name": "competitor-watcher",
+          "score": 100
+        },
+        {
+          "name": "researcher",
+          "score": 100
+        },
+        {
+          "name": "fact-checker",
+          "score": 100
+        },
+        {
+          "name": "market-researcher",
+          "score": 100
+        },
+        {
+          "name": "code-reviewer-focus",
+          "score": 99
+        },
+        {
+          "name": "bug-hunter-focus",
+          "score": 99
+        },
+        {
+          "name": "refactor-guide-focus",
+          "score": 99
         }
       ]
     }
