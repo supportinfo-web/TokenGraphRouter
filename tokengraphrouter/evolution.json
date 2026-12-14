@@ -1,5 +1,5 @@
 {
-  "generation": 2,
+  "generation": 3,
   "generations": [
     {
       "generation": 1,
@@ -298,6 +298,207 @@
         {
           "name": "refactor-guide-focus",
           "score": 99
+        }
+      ]
+    },
+    {
+      "generation": 3,
+      "population_before": 140,
+      "population_after": 150,
+      "removed": [
+        {
+          "name": "analytics-reader-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "token-optimizer-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "feedback-analyst-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "competitor-watcher-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "researcher-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "fact-checker-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "market-researcher-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "code-reviewer-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "bug-hunter-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        }
+      ],
+      "cloned": [
+        {
+          "from": "analytics-reader",
+          "new": "analytics-reader-focus2",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader",
+          "new": "analytics-reader-deep2",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer",
+          "new": "token-optimizer-focus2",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer",
+          "new": "token-optimizer-deep2",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst",
+          "new": "feedback-analyst-focus2",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst",
+          "new": "feedback-analyst-deep2",
+          "score": 100
+        },
+        {
+          "from": "competitor-watcher",
+          "new": "competitor-watcher-focus2",
+          "score": 100
+        },
+        {
+          "from": "competitor-watcher",
+          "new": "competitor-watcher-deep2",
+          "score": 100
+        },
+        {
+          "from": "researcher",
+          "new": "researcher-focus2",
+          "score": 100
+        },
+        {
+          "from": "researcher",
+          "new": "researcher-deep2",
+          "score": 100
+        },
+        {
+          "from": "fact-checker",
+          "new": "fact-checker-focus2",
+          "score": 100
+        },
+        {
+          "from": "fact-checker",
+          "new": "fact-checker-deep2",
+          "score": 100
+        },
+        {
+          "from": "market-researcher",
+          "new": "market-researcher-focus2",
+          "score": 100
+        },
+        {
+          "from": "market-researcher",
+          "new": "market-researcher-deep2",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus",
+          "new": "analytics-reader-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus",
+          "new": "analytics-reader-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer-focus",
+          "new": "token-optimizer-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer-focus",
+          "new": "token-optimizer-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst-focus",
+          "new": "feedback-analyst-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst-focus",
+          "new": "feedback-analyst-focus-deep",
+          "score": 100
+        }
+      ],
+      "leaderboard": [
+        {
+          "name": "analytics-reader",
+          "score": 100
+        },
+        {
+          "name": "token-optimizer",
+          "score": 100
+        },
+        {
+          "name": "feedback-analyst",
+          "score": 100
+        },
+        {
+          "name": "competitor-watcher",
+          "score": 100
+        },
+        {
+          "name": "researcher",
+          "score": 100
+        },
+        {
+          "name": "fact-checker",
+          "score": 100
+        },
+        {
+          "name": "market-researcher",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus",
+          "score": 100
+        },
+        {
+          "name": "token-optimizer-focus",
+          "score": 100
+        },
+        {
+          "name": "feedback-analyst-focus",
+          "score": 100
         }
       ]
     }
