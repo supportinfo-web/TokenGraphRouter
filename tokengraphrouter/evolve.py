@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from pathlib import Path
 
 from .bots import Bot, load_bots
@@ -41,6 +42,14 @@ KIND_TASKS = {
     "embedding": ["make embeddings for semantic-search", "vector embedding index"],
 }
 PROMPT_ESSENTIALS = ("step-by-step", "honest", "smallest useful", "never invent")
+
+# Clone variants created by clone_bot(): "<parent>-focus" / "<parent>-deep",
+# with a numeric suffix when the plain name was already taken.
+_CLONE_SUFFIX = re.compile(r"-(?:focus|deep)\d*$")
+
+
+def _is_clone_variant(name: str) -> bool:
+    return bool(_CLONE_SUFFIX.search(name))
 
 
 def score_bot(bot: Bot, models=None) -> int:
@@ -130,13 +139,24 @@ def evolve(bots: list[Bot], models=None) -> tuple[list[Bot], dict]:
                                "score": score_of[bot.name]})
     # Survival of the fittest: if cloning pushed past the cap, the weakest
     # are archived out so the population keeps improving instead of freezing.
+    # Clone variants are culled before original/core bots: strong-tier
+    # originals score lower than cheap clones (no cheap-tier bonus, larger
+    # budgets), so pure score ranking deleted core bots such as
+    # security-auditor and broke the catalog every daily run.
     if len(population) > MAX_POPULATION:
-        ranked = sorted(population, key=lambda b: -score_bot(b, models))
-        for culled in ranked[MAX_POPULATION:]:
+        excess = len(population) - MAX_POPULATION
+        cull_order = sorted(
+            population,
+            key=lambda b: (not _is_clone_variant(b.name),
+                           score_bot(b, models)))
+        culled_names = set()
+        for culled in cull_order[:excess]:
+            culled_names.add(culled.name)
             removed.append({"name": culled.name,
                             "score": score_bot(culled, models),
                             "reason": "outcompeted"})
-        population = ranked[:MAX_POPULATION]
+        ranked = sorted(population, key=lambda b: -score_bot(b, models))
+        population = [b for b in ranked if b.name not in culled_names]
     report = {
         "population_before": len(bots),
         "population_after": len(population),

@@ -271,6 +271,19 @@ class EvolutionTests(unittest.TestCase):
         self.assertTrue(report["cloned"])
         self.assertLessEqual(len(population), 150)
 
+    def test_evolution_preserves_core_bots_at_cap(self):
+        # Regression: cap-culling by score alone deleted strong-tier
+        # originals (security-auditor etc.), failing the daily update.
+        from tokengraphrouter.bots import load_bots
+        from tokengraphrouter.evolve import evolve
+        population, report = evolve(load_bots())
+        names = {b.name for b in population}
+        self.assertLessEqual(len(population), 150)
+        for core in ("security-auditor", "model-picker",
+                     "scaling-advisor", "disaster-recovery",
+                     "pricing-advisor"):
+            self.assertIn(core, names)
+
     def test_population_floor_and_cap_over_generations(self):
         from tokengraphrouter.bots import load_bots
         from tokengraphrouter.evolve import evolve
