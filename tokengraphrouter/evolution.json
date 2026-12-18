@@ -1,5 +1,5 @@
 {
-  "generation": 7,
+  "generation": 8,
   "generations": [
     {
       "generation": 1,
@@ -1502,6 +1502,257 @@
         },
         {
           "name": "analytics-reader-focus-focus-focus",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "generation": 8,
+      "population_before": 150,
+      "population_after": 150,
+      "removed": [
+        {
+          "name": "analytics-reader-focus-focus2-deep",
+          "score": 99,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "token-optimizer-focus-focus2-deep",
+          "score": 99,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "feedback-analyst-focus-focus2-deep",
+          "score": 99,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "competitor-watcher-focus-focus-deep",
+          "score": 99,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "token-optimizer-focus-focus-focus",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "feedback-analyst-focus-focus-focus",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "token-optimizer-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "feedback-analyst-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "competitor-watcher-focus-focus",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "code-reviewer-focus-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "bug-hunter-focus-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "token-optimizer-focus-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "feedback-analyst-focus-focus-focus2",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "code-reviewer-focus-focus-focus-focus",
+          "score": 100,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "code-reviewer-focus-focus-focus-deep",
+          "score": 100,
+          "reason": "outcompeted"
+        }
+      ],
+      "cloned": [
+        {
+          "from": "refactor-guide-focus-focus-focus",
+          "new": "refactor-guide-focus-focus-focus-focus4",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus",
+          "new": "refactor-guide-focus-focus-focus-deep4",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus",
+          "new": "analytics-reader-focus-focus-focus-focus4",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus",
+          "new": "analytics-reader-focus-focus-focus-deep4",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer-focus-focus-focus",
+          "new": "token-optimizer-focus-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer-focus-focus-focus",
+          "new": "token-optimizer-focus-focus-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst-focus-focus-focus",
+          "new": "feedback-analyst-focus-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst-focus-focus-focus",
+          "new": "feedback-analyst-focus-focus-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus2",
+          "new": "analytics-reader-focus-focus2-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus2",
+          "new": "analytics-reader-focus-focus2-deep",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer-focus-focus2",
+          "new": "token-optimizer-focus-focus2-focus",
+          "score": 100
+        },
+        {
+          "from": "token-optimizer-focus-focus2",
+          "new": "token-optimizer-focus-focus2-deep",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst-focus-focus2",
+          "new": "feedback-analyst-focus-focus2-focus",
+          "score": 100
+        },
+        {
+          "from": "feedback-analyst-focus-focus2",
+          "new": "feedback-analyst-focus-focus2-deep",
+          "score": 100
+        },
+        {
+          "from": "competitor-watcher-focus-focus",
+          "new": "competitor-watcher-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "competitor-watcher-focus-focus",
+          "new": "competitor-watcher-focus-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "code-reviewer-focus-focus-focus2",
+          "new": "code-reviewer-focus-focus-focus2-focus",
+          "score": 100
+        },
+        {
+          "from": "code-reviewer-focus-focus-focus2",
+          "new": "code-reviewer-focus-focus-focus2-deep",
+          "score": 100
+        },
+        {
+          "from": "bug-hunter-focus-focus-focus2",
+          "new": "bug-hunter-focus-focus-focus2-focus",
+          "score": 100
+        },
+        {
+          "from": "bug-hunter-focus-focus-focus2",
+          "new": "bug-hunter-focus-focus-focus2-deep",
+          "score": 100
+        }
+      ],
+      "leaderboard": [
+        {
+          "name": "refactor-guide-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "name": "token-optimizer-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "name": "feedback-analyst-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus-focus2",
+          "score": 100
+        },
+        {
+          "name": "token-optimizer-focus-focus2",
+          "score": 100
+        },
+        {
+          "name": "feedback-analyst-focus-focus2",
+          "score": 100
+        },
+        {
+          "name": "competitor-watcher-focus-focus",
+          "score": 100
+        },
+        {
+          "name": "code-reviewer-focus-focus-focus2",
+          "score": 100
+        },
+        {
+          "name": "bug-hunter-focus-focus-focus2",
           "score": 100
         }
       ]
