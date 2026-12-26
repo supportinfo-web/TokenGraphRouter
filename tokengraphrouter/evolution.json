@@ -1,5 +1,5 @@
 {
-  "generation": 15,
+  "generation": 16,
   "generations": [
     {
       "generation": 1,
@@ -3265,6 +3265,257 @@
     },
     {
       "generation": 15,
+      "population_before": 150,
+      "population_after": 150,
+      "removed": [
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-deep-deep-deep",
+          "score": 91,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-deep-focus-deep-deep",
+          "score": 91,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-deep-deep-deep",
+          "score": 91,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-focus-deep-deep",
+          "score": 92,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-focus-deep-deep",
+          "score": 92,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-deep-focus-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-deep-deep-focus",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-deep-focus-focus-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-deep-focus-deep-focus",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-focus-focus-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-deep-focus-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-deep-deep-focus",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-deep-focus-focus-deep",
+          "score": 94,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-focus-deep-focus",
+          "score": 95,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-deep-focus-focus",
+          "score": 95,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-deep-focus-focus-focus",
+          "score": 95,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-focus-focus-focus",
+          "score": 95,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-focus-deep-focus",
+          "score": 95,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-deep-focus-focus",
+          "score": 95,
+          "reason": "outcompeted"
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-deep-focus-focus-focus",
+          "score": 95,
+          "reason": "outcompeted"
+        }
+      ],
+      "cloned": [
+        {
+          "from": "refactor-guide-focus-focus-focus-focus-focus-deep",
+          "new": "refactor-guide-focus-focus-focus-focus-focus-deep-focus",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-focus-focus-deep",
+          "new": "refactor-guide-focus-focus-focus-focus-focus-deep-deep",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-focus-deep-focus",
+          "new": "refactor-guide-focus-focus-focus-focus-deep-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-focus-deep-focus",
+          "new": "refactor-guide-focus-focus-focus-focus-deep-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-focus-deep-deep",
+          "new": "refactor-guide-focus-focus-focus-focus-deep-deep-focus",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-focus-deep-deep",
+          "new": "refactor-guide-focus-focus-focus-focus-deep-deep-deep",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-deep-focus-focus",
+          "new": "refactor-guide-focus-focus-focus-deep-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-deep-focus-focus",
+          "new": "refactor-guide-focus-focus-focus-deep-focus-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-deep-focus-deep",
+          "new": "refactor-guide-focus-focus-focus-deep-focus-deep-focus",
+          "score": 100
+        },
+        {
+          "from": "refactor-guide-focus-focus-focus-deep-focus-deep",
+          "new": "refactor-guide-focus-focus-focus-deep-focus-deep-deep",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-focus-focus",
+          "new": "analytics-reader-focus-focus-focus-focus-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-focus-focus",
+          "new": "analytics-reader-focus-focus-focus-focus-focus-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-focus-deep",
+          "new": "analytics-reader-focus-focus-focus-focus-focus-deep-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-focus-deep",
+          "new": "analytics-reader-focus-focus-focus-focus-focus-deep-deep",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-deep-focus",
+          "new": "analytics-reader-focus-focus-focus-focus-deep-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-deep-focus",
+          "new": "analytics-reader-focus-focus-focus-focus-deep-focus-deep",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-deep-deep",
+          "new": "analytics-reader-focus-focus-focus-focus-deep-deep-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-focus-deep-deep",
+          "new": "analytics-reader-focus-focus-focus-focus-deep-deep-deep",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-deep-focus-focus",
+          "new": "analytics-reader-focus-focus-focus-deep-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "from": "analytics-reader-focus-focus-focus-deep-focus-focus",
+          "new": "analytics-reader-focus-focus-focus-deep-focus-focus-deep",
+          "score": 100
+        }
+      ],
+      "leaderboard": [
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-focus-deep",
+          "score": 100
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-deep-focus",
+          "score": 100
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-focus-deep-deep",
+          "score": 100
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-deep-focus-focus",
+          "score": 100
+        },
+        {
+          "name": "refactor-guide-focus-focus-focus-deep-focus-deep",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-focus-focus",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-focus-deep",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-deep-focus",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-focus-deep-deep",
+          "score": 100
+        },
+        {
+          "name": "analytics-reader-focus-focus-focus-deep-focus-focus",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "generation": 16,
       "population_before": 150,
       "population_after": 150,
       "removed": [
